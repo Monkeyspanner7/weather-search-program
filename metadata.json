@@ -1,0 +1,6 @@
+{
+  "name": "맑음 — 실시간 날씨",
+  "description": "OpenWeather API 기반의 실시간 날씨, 시간별 기온, 5일 예보 및 대기질 정보를 제공하는 날씨 앱입니다.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
