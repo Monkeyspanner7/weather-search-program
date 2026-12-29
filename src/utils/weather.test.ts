@@ -164,3 +164,14 @@ test('normalizeOpenMeteoResponse transforms Open-Meteo payload cleanly', () => {
   assert.equal(normalized.airQuality?.label, '좋음');
   assert.equal(normalized.daily[0].maxTempC, 6.0);
 });
+
+test('Vercel serverless handlers validate blank queries and out-of-range coordinates', async () => {
+  const { GET: citiesGet } = await import('../../api/cities');
+  const { GET: weatherGet } = await import('../../api/weather');
+
+  const emptyCityRes = await citiesGet(new Request('http://localhost/api/cities?q='));
+  assert.equal(emptyCityRes.status, 400);
+
+  const badCoordRes = await weatherGet(new Request('http://localhost/api/weather?lat=999&lon=127'));
+  assert.equal(badCoordRes.status, 400);
+});
